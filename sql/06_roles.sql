@@ -1,3 +1,7 @@
+\getenv app_password APP_DB_PASSWORD
+
+CREATE ROLE cinema_app LOGIN PASSWORD :'app_password';
+
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION deposit(bigint,numeric),buy_subscription(bigint,bigint),record_watch(bigint,bigint,integer),change_plan_price(bigint,numeric,timestamptz),refresh_popularity(),create_plan(text,integer,numeric),require_active_user(bigint),create_wallet(),apply_wallet_entry(),validate_watch(),validate_review(),validate_favorite(),audit_changes() FROM PUBLIC;
 GRANT USAGE ON SCHEMA public TO cinema_app;

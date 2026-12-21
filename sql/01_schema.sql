@@ -45,3 +45,6 @@ CREATE TABLE reviews (
 );
 CREATE TABLE favorites (user_id bigint REFERENCES users(id), movie_id bigint REFERENCES movies(id), added_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(user_id,movie_id));
 CREATE TABLE audit_log (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, table_name text NOT NULL, operation text NOT NULL, changed_at timestamptz NOT NULL DEFAULT clock_timestamp(), old_data jsonb, new_data jsonb);
+
+INSERT INTO movies(id, title, release_year, duration_min)
+VALUES (1001, 'Архивный фильм', 2000, 100);

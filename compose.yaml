@@ -8,8 +8,13 @@ services:
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
     volumes:
       - db_data:/var/lib/postgresql/data
-      - ./sql:/project/sql:ro
-      - ./init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_migration.sql:/docker-entrypoint-initdb.d/02_migration.sql:ro
+      - ./sql/03_logic.sql:/docker-entrypoint-initdb.d/03_logic.sql:ro
+      - ./sql/04_seed.sql:/docker-entrypoint-initdb.d/04_seed.sql:ro
+      - ./sql/05_reports.sql:/docker-entrypoint-initdb.d/05_reports.sql:ro
+      - ./sql/06_roles.sql:/docker-entrypoint-initdb.d/06_roles.sql:ro
+      - ./sql/07_indexes.sql:/docker-entrypoint-initdb.d/07_indexes.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U cinema_owner -d cinema -h 127.0.0.1"]
       interval: 3s
