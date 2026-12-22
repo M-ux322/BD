@@ -2,8 +2,3 @@
 __pycache__/
 .pytest_cache/
 
-results/
-
-/tests.txt
-/integrity.txt
-/benchmark.txt
